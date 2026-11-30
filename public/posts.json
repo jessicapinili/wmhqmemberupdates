@@ -1,5 +1,21 @@
 [
   {
+    "id": "replay-dec-calendar-2026",
+    "date": "2026-11-30",
+    "type": "update",
+    "title": "Call Replay<br><em class=\"t2\">+ December Calendar</em>",
+    "body": "Hello, my WMHQ loves! 🤍\n\nThe latest Business Mastermind replay is live in the Vault!\n\nWhile you’re in there, pop over to MEETUPS and check the December calendar. You’ll find our last two calls, our final Signature Masterclass of the year 👀 and the festive break dates, including what to expect from audits and calls over the holidays.\n\nGet the dates in your diary before December does what December does and suddenly it’s Christmas Eve lol.",
+    "images": [
+      "/images/business-mastermind-cover.jpg",
+      "/images/december-2026-calendar.png"
+    ],
+    "button": {
+      "text": "Join via WMHQ Meetups",
+      "url": "https://wmhqmembercallcalendar.womanmasteryhq.com/"
+    },
+    "email": false
+  },
+  {
     "id": "email-journey-mapper",
     "date": "2026-11-17",
     "type": "resource",
