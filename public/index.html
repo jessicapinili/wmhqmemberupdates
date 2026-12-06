@@ -499,6 +499,14 @@ h1 em{font-style:normal;color:#F2C6D0}
 .an-card h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
 .an-body p{font-size:16px;line-height:1.7;color:var(--ink-light);margin-bottom:10px}
 .an-body ul{padding-left:20px;margin-bottom:10px}.an-body li{font-size:16px;line-height:1.7;color:var(--ink-light)}
+.an-body mark{background:#FBE7A1;color:inherit;padding:1px 5px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.an-body strong{font-weight:700;color:var(--ink)}
+.an-body .an-sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-red);margin:20px 0 4px}
+.an-body .an-list{margin:0 0 18px;border-top:1px solid var(--border)}
+.an-body .an-list div{padding:13px 0;border-bottom:1px solid var(--border)}
+.an-body .an-list b{display:block;font-size:16px;font-weight:800;color:var(--deep-red);margin-bottom:2px}
+.an-body .an-list p{margin:0}
+.an-body .an-sent{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--border-strong);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .an-btn{display:inline-block;margin-top:8px;background:#240709;color:var(--stone);text-decoration:none;border-radius:100px;padding:12px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .an-btn:hover{background:var(--deep-red)}
 .an-new{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--bright-red);color:#fff;padding:3px 8px;border-radius:100px}
@@ -621,7 +629,7 @@ Promise.all([
   const seen=new Set(),now=Date.now();
   const list=[...b.filter(p=>p&&p.show!==false&&(!p.sendAt||new Date(p.sendAt).getTime()<=now)),...a].filter(p=>p&&p.id&&!seen.has(p.id)&&seen.add(p.id));
   if(list.some(p=>p.pinned)){let first=true;list.forEach(p=>{if(p.pinned){if(!first)p.pinned=false;first=false;}});}
-  const mapped=list.map(p=>({...p,body:toHtml(p.body)}));
+  const mapped=list.map(p=>({...p,body:p.html||toHtml(p.body)}));
   posts=mapped.some(p=>p.pinned)?mapped:[intro,...mapped];render();
 }).catch(()=>{});
 const types={all:"All",reminder:"Call reminders",training:"Trainings",live:"Live sessions",resource:"New resources",update:"Updates"};
