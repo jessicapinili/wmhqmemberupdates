@@ -502,11 +502,14 @@ h1 em{font-style:normal;color:#F2C6D0}
 .an-body mark{background:#FBE7A1;color:inherit;padding:1px 5px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .an-body strong{font-weight:700;color:var(--ink)}
 .an-body .an-sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-red);margin:20px 0 4px}
-.an-body .an-list{margin:0 0 18px;border-top:1px solid var(--border)}
-.an-body .an-list div{padding:13px 0;border-bottom:1px solid var(--border)}
-.an-body .an-list b{display:block;font-size:16px;font-weight:800;color:var(--deep-red);margin-bottom:2px}
-.an-body .an-list p{margin:0}
+.an-body .an-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 20px}
+.an-body .an-list div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.an-body .an-list b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-red);margin-bottom:6px}
+.an-body .an-list p{margin:0;font-size:14.5px;line-height:1.6}
+@media(max-width:800px){.an-body .an-list{grid-template-columns:1fr;gap:8px}}
 .an-body .an-sent{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--border-strong);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#anFeed .an-card.tone-blush{background:#FCEEF1;border-color:#F2C6D0}
+.an-card.tone-blush .an-tag{background:#fff}
 .an-btn{display:inline-block;margin-top:8px;background:#240709;color:var(--stone);text-decoration:none;border-radius:100px;padding:12px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .an-btn:hover{background:var(--deep-red)}
 .an-new{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--bright-red);color:#fff;padding:3px 8px;border-radius:100px}
@@ -659,7 +662,7 @@ function render(){
     if(range==="month")return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
     if(range==="quarter")return d.getFullYear()===now.getFullYear()&&Math.floor(d.getMonth()/3)===Math.floor(now.getMonth()/3);return true;};
   const list=posts.filter(p=>(filter==="all"||p.type===filter)&&inRange(p)).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.date||"").localeCompare(a.date||""));
-  document.getElementById("anFeed").innerHTML=list.length?list.map(p=>`<article class="an-card${p.pinned?" pinned":""}">
+  document.getElementById("anFeed").innerHTML=list.length?list.map(p=>`<article class="an-card${p.pinned?" pinned":""}${p.tone?" tone-"+p.tone:""}">
     <div class="an-top">${p.pinned?`<span class="an-pin">&#9733; Pinned</span><select class="an-range" id="anRange" aria-label="Show posts from"><option value="all"${range==="all"?" selected":""}>All posts</option><option value="new"${range==="new"?" selected":""}>New</option><option value="month"${range==="month"?" selected":""}>This month</option><option value="quarter"${range==="quarter"?" selected":""}>This quarter</option></select>`:""}${p.pinned?"":`<span class="an-tag ${p.type}">${types[p.type]}</span>`}${isNew(p.date)?`<span class="an-new">New</span>`:""}<span class="an-date">${fmt(p.date)}</span></div>
     ${p.video?`<div class="an-vid"><div>${vidHtml(p)}${p.button?`<a class="an-btn vid-btn" href="${p.button.url}" target="_blank" rel="noopener">${p.button.text} &#8599;</a>`:""}</div><div>`:""}${(p.images||[]).length?`<div class="an-two"><div class="an-stack">${p.images.map(u=>`<img src="${u}" alt="">`).join("")}</div><div>`:""}<div class="${p.image?"an-row":""}">${p.image?(p.image==="placeholder"?`<div class="an-img ph-img"><span>Image</span></div>`:`<img class="an-img" src="${p.image}" alt="">`):""}<div><h2>${p.title}</h2><div class="an-body">${p.body}</div>
     ${p.button&&!p.video?`<a class="an-btn" href="${p.button.url}" target="_blank" rel="noopener">${p.button.text} &#8599;</a>`:""}</div></div>${(p.images||[]).length?"</div></div>":""}${p.video?"</div></div>":""}${(p.gallery||[]).length?`<div class="an-gal"><div class="an-gal-track">${[...p.gallery,...p.gallery].map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a>`).join("")}</div></div>`:""}${p.accordion?`<div class="an-acc"><p class="an-acc-t">${p.accordion.title}</p><div class="an-acc-g">${p.accordion.items.map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join("")}</div></div>`:""}
