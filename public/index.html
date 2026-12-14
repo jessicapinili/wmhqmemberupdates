@@ -510,6 +510,14 @@ h1 em{font-style:normal;color:#F2C6D0}
 .an-body .an-sent{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--border-strong);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 #anFeed .an-card.tone-blush{background:#FCEEF1;border-color:#F2C6D0}
 .an-card.tone-blush .an-tag{background:#fff}
+.an-body .an-num{margin:6px 0 18px;display:grid;gap:10px}
+.an-body .an-num>div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px}
+.an-body .an-num i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#fff;background:var(--deep-red);border-radius:100px;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.an-body .an-num b{display:block;font-size:17px;font-weight:800;color:var(--deep-red);margin-bottom:3px}
+.an-body .an-num p{margin:0;font-size:15px;line-height:1.65}
+.an-body .an-num .an-btn{margin-top:10px;font-size:11px;padding:10px 18px}
+.an-body .an-num a:not(.an-btn){color:var(--deep-red);font-weight:700}
+@media(max-width:700px){.an-body .an-num>div{grid-template-columns:1fr;gap:8px}}
 .an-btn{display:inline-block;margin-top:8px;background:#240709;color:var(--stone);text-decoration:none;border-radius:100px;padding:12px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .an-btn:hover{background:var(--deep-red)}
 .an-new{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--bright-red);color:#fff;padding:3px 8px;border-radius:100px}
