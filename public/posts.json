@@ -1,5 +1,15 @@
 [
   {
+    "id": "personal-portal-pinned-2026",
+    "date": "2026-12-21",
+    "type": "update",
+    "pinned": true,
+    "title": "WMHQ Personal Portal<br><em class=\"t2\">Save Everything by 10 January</em>",
+    "body": "The WMHQ Personal Portal is getting a complete visual change. It’s going to look completely different and become the HQ of your business brain.\n\nPlease save, export or screenshot anything you currently have on your Personal Portal.\n\nSave everything by Sun 10 Jan.",
+    "html": "<div class=\"an-tile an-alert\" style=\"margin-top:4px\"><small>&#9888; Action needed · WMHQ Personal Portal</small><b>A completely new look is coming</b><p>The WMHQ Personal Portal is getting a <strong>complete visual change</strong>. It’s going to look completely different and become <mark>the HQ of your business brain</mark>.</p><p style=\"margin-top:10px\">Please <strong>save, export or screenshot anything you currently have</strong> on your Personal Portal.</p><div class=\"an-days\" style=\"margin-top:14px\"><span>Save everything by Sun 10 Jan</span></div></div>",
+    "email": false
+  },
+  {
     "id": "festive-reminders-dec-2026",
     "date": "2026-12-21",
     "type": "update",
