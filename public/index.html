@@ -542,11 +542,24 @@ h1 em{font-style:normal;color:#F2C6D0}
 .an-body .an-two-col>div+div{border-left:1.5px dashed var(--border-strong);padding-left:24px}
 @media(max-width:800px){.an-body .an-two-col{grid-template-columns:1fr;gap:16px}.an-body .an-two-col>div+div{border-left:0;padding-left:0;border-top:1.5px dashed var(--border-strong);padding-top:16px}}
 .an-card.pinned .an-new{margin-left:auto}
+.an-body .an-port{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.an-body .an-car{position:relative}
+.an-body .an-peek{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--deep-red);margin-bottom:8px}
+.an-body .an-tile.an-alert .an-days span{white-space:nowrap}
+.an-body .an-car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.an-body .an-car-track::-webkit-scrollbar{display:none}
+.an-body .an-car-track img{flex:0 0 100%;width:100%;height:auto;scroll-snap-align:center;object-fit:contain;max-height:470px}
+.an-body .an-car-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.an-body .an-car-nav button{border:1px solid var(--border-strong);background:#fff;color:var(--deep-red);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1}
+.an-body .an-car-dots{display:flex;gap:6px}
+.an-body .an-car-dots i{width:18px;height:4px;border-radius:2px;background:var(--border-strong);transition:background .2s}
+.an-body .an-car-dots i.on{background:var(--deep-red)}
+@media(max-width:800px){.an-body .an-port{grid-template-columns:1fr;gap:18px}.an-body .an-car{max-width:280px;margin:0 auto}}
 .an-years{display:flex;margin-left:auto;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden}
 .an-years button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:8px 14px;background:transparent;border:0;color:var(--muted);cursor:pointer}
 .an-years button+button{border-left:1px solid var(--border-strong)}
 .an-years button[aria-pressed="true"]{background:var(--deep-red);color:#fff}
-.an-years+.an-range{margin-left:8px}
+.an-years+.an-qs{margin-left:8px}
 .an-btn{display:inline-block;margin-top:8px;background:#240709;color:var(--stone);text-decoration:none;border-radius:100px;padding:12px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .an-btn:hover{background:var(--deep-red)}
 .an-new{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--bright-red);color:#fff;padding:3px 8px;border-radius:100px}
@@ -672,7 +685,7 @@ Promise.all([
   posts=[intro,...mapped];render();
 }).catch(()=>{});
 const types={all:"All",reminder:"Call reminders",training:"Trainings",live:"Live sessions",resource:"New resources",update:"Updates"};
-let filter="all", range="all", year=String(new Date().getFullYear());
+let filter="all", range="all", year=String(new Date().getFullYear()), qtr="all";
 const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"long",year:"numeric"}):"";
 const isNew=d=>d&&(Date.now()-new Date(d+"T00:00:00"))<5*864e5;
 const VOL='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>',MUTE='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/></svg>';
@@ -692,20 +705,23 @@ document.addEventListener("click",e=>{const box=e.target.closest(".vid");if(!box
   if(e.target.closest(".vfs")){if(document.fullscreenElement)document.exitFullscreen();else (box.requestFullscreen||box.webkitRequestFullscreen).call(box);}
 });
 document.addEventListener("input",e=>{if(!e.target.matches(".vrange"))return;const box=e.target.closest(".vid");if(box._pl){box._pl.setVolume(+e.target.value);box.querySelector(".vmute").innerHTML=+e.target.value?VOL:MUTE;}});
+document.addEventListener("click",e=>{const b=e.target.closest(".an-car-nav button");if(!b)return;const t=b.closest(".an-car").querySelector(".an-car-track");t.scrollBy({left:(b.dataset.d==="1"?1:-1)*t.clientWidth,behavior:"smooth"});});
+document.addEventListener("scroll",e=>{const t=e.target;if(!t.classList||!t.classList.contains("an-car-track"))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.closest(".an-car").querySelectorAll(".an-car-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));},true);
 function render(){
   const now=new Date(), inRange=p=>{if(p.pinned||range==="all")return true;if(!p.date)return false;const d=new Date(p.date+"T00:00:00");
     if(range==="new")return isNew(p.date);
     if(range==="month")return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
     if(range==="quarter")return d.getFullYear()===now.getFullYear()&&Math.floor(d.getMonth()/3)===Math.floor(now.getMonth()/3);return true;};
-  const inYear=p=>p.pinned||!p.date||p.date.slice(0,4)===year;
+  const inYear=p=>p.pinned||!p.date||(p.date.slice(0,4)===year&&(qtr==="all"||String(Math.floor((+p.date.slice(5,7)-1)/3)+1)===qtr));
   const years=[...new Set([String(now.getFullYear()),...posts.filter(p=>p.date).map(p=>p.date.slice(0,4))])].sort();
   const list=posts.filter(p=>(filter==="all"||p.type===filter)&&inRange(p)&&inYear(p)).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.intro?1:0)-(a.intro?1:0)||(b.date||"").localeCompare(a.date||""));
   document.getElementById("anFeed").innerHTML=list.length?list.map(p=>`<article class="an-card${p.pinned?" pinned":""}${p.tone?" tone-"+p.tone:""}">
-    <div class="an-top">${p.pinned?`<span class="an-pin">&#9733; Pinned</span>${p.intro?`<div class="an-years" role="tablist" aria-label="Year">${years.map(y=>`<button data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join("")}</div><select class="an-range" id="anRange" aria-label="Show posts from"><option value="all"${range==="all"?" selected":""}>All posts</option><option value="new"${range==="new"?" selected":""}>New</option><option value="month"${range==="month"?" selected":""}>This month</option><option value="quarter"${range==="quarter"?" selected":""}>This quarter</option></select>`:""}`:""}${p.pinned?"":`<span class="an-tag ${p.type}">${types[p.type]}</span>`}${isNew(p.date)?`<span class="an-new">New</span>`:""}<span class="an-date">${fmt(p.date)}</span></div>
+    <div class="an-top">${p.pinned?`<span class="an-pin">&#9733; Pinned</span>${p.intro?`<div class="an-years" role="tablist" aria-label="Year">${years.map(y=>`<button data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join("")}</div><div class="an-years an-qs">${["all","1","2","3","4"].map(q=>`<button data-q="${q}" aria-pressed="${q===qtr}">${q==="all"?"All":"Q"+q}</button>`).join("")}</div>`:""}`:""}${p.pinned?"":`<span class="an-tag ${p.type}">${types[p.type]}</span>`}${isNew(p.date)?`<span class="an-new">New</span>`:""}<span class="an-date">${fmt(p.date)}</span></div>
     ${p.video?`<div class="an-vid"><div>${vidHtml(p)}${p.button?`<a class="an-btn vid-btn" href="${p.button.url}" target="_blank" rel="noopener">${p.button.text} &#8599;</a>`:""}</div><div>`:""}${(p.images||[]).length?`<div class="an-two"><div class="an-stack">${p.images.map(u=>`<img src="${u}" alt="">`).join("")}</div><div>`:""}<div class="${p.image?"an-row":""}">${p.image?(p.image==="placeholder"?`<div class="an-img ph-img"><span>Image</span></div>`:`<img class="an-img" src="${p.image}" alt="">`):""}<div><h2>${p.title}</h2><div class="an-body">${p.body}</div>
     ${p.button&&!p.video?`<a class="an-btn" href="${p.button.url}" target="_blank" rel="noopener">${p.button.text} &#8599;</a>`:""}</div></div>${(p.images||[]).length?"</div></div>":""}${p.video?"</div></div>":""}${(p.gallery||[]).length?`<div class="an-gal"><div class="an-gal-track">${[...p.gallery,...p.gallery].map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a>`).join("")}</div></div>`:""}${p.accordion?`<div class="an-acc"><p class="an-acc-t">${p.accordion.title}</p><div class="an-acc-g">${p.accordion.items.map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join("")}</div></div>`:""}
   </article>`).join("")+(list.filter(p=>!p.pinned).length?"":`<p class="an-empty">No posts for this time yet.</p>`):`<p class="an-empty">Nothing here yet.</p>`;
-  document.querySelectorAll(".an-years button").forEach(b=>b.onclick=()=>{year=b.dataset.y;render();});
+  document.querySelectorAll(".an-years button[data-y]").forEach(b=>b.onclick=()=>{year=b.dataset.y;qtr="all";render();});
+  document.querySelectorAll(".an-qs button").forEach(b=>b.onclick=()=>{qtr=b.dataset.q;render();});
   const rs=document.getElementById("anRange"); if(rs)rs.onchange=()=>{range=rs.value;render();};
 }
 render();
